@@ -1,0 +1,163 @@
+
+body {
+    background-color: #1c0523;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/*  LOGO  */
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.logo img {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+
+/* Formulario y Contenedor */
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 30px;
+}
+
+form {
+    background-color: #1c0523;
+    width: 100%;
+    max-width: 400px;
+    padding-bottom: 30px;
+}
+
+fieldset {
+    border: 2px solid #9141aa;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #9141aa, 0 0 20px #9141aa;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Agrega un espaciado consistente entre los elementos */
+}
+
+legend {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
+label {
+    font-weight: bold;
+}
+
+/*  Campos de entrada con efecto neon  */
+input {
+    padding: 10px;
+    color: white;
+    background-color: transparent;
+    border: 2px solid #9141aa;
+    border-radius: 5px;
+    outline: none;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box; /* Asegura que el padding no afecte el ancho */
+}
+
+/*Botón de registrarse con efecto neon */
+.registrarse {
+    padding: 10px;
+    background-color: transparent;
+    border: 2px solid #910391;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 5px #910391, 0 0 10px #910391, 0 0 20px #ff00ff;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.registrarse:hover {
+    background-color: #910391;
+    color: white;
+    box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff, 0 0 80px #ff00ff;
+}
+
+/* Animación de los elementos del menú (asumido como parte de un menú de navegación) */
+.list {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.list a {
+    position: relative;
+    padding: 10px 15px;
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    z-index: 2;
+}
+
+.list:hover {
+    background-color: #530b80;
+    border-radius: 10px;
+}
+
+.list a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%
+    );
+    z-index: 1;
+}
+
+.list:hover a::before {
+    animation: highlight 0.5s ease forwards;
+}
+
+@keyframes highlight {
+    from { left: -100%; }
+    to { left: 100%; }
+}
+
+
+
+/* ==================================== */
+/* Media Queries para Móviles */
+/* ==================================== */
+
+@media (max-width: 768px) {
+    .logo img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 15px;
+    }
+
+    .contenedor {
+        width: 90%;
+        margin: 20px auto;
+        padding: 0;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+}

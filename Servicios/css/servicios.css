@@ -1,0 +1,411 @@
+/* ========================
+   Estilos Generales
+   ======================== */
+body {
+    margin: 0; /* Quita el margen por defecto */
+    padding: 0; /* Quita el padding por defecto */
+    background-color: #1c0523; /* Fondo morado oscuro */
+    color: white; /* Texto blanco */
+    font-family: Arial, sans-serif; /* Fuente principal */
+}
+
+/*menu: */
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 20px;
+    height: 160px;
+    background-color: #30083b;
+    z-index: 1000;
+}
+
+/* Items menu */
+.nav-items {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ANIMACIÓN Y POSICIONAMIENTO DEL MENU Y SUBMENÚ */
+/* menu desplegable  */
+/* Estilos del menú desplegable */
+
+/* Esta regla oculta el submenú por defecto */
+.sub-menu {
+    display: none;
+    position: absolute; /* Para que aparezca sobre el resto del contenido */
+    top: 100%; /* Lo posiciona justo debajo del elemento principal */
+    left: 0;
+    padding: 0;
+    background-color: #30083b; /* Color de fondo */
+    list-style: none; /* Elimina los puntos de la lista */
+    width: 200px; /* Ancho del menú desplegable */
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para que se vea mejor */
+    z-index: 1000;
+}
+
+/* Esta es la regla crucial: muestra el submenú al pasar el mouse sobre el <li> principal */
+.list-items:hover .sub-menu {
+    display: block;
+}
+
+/* Estilos para los enlaces dentro del submenú */
+.sub-menu li a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: white;
+}
+
+.sub-menu li a:hover {
+    background-color: #530b80; /* Color de fondo al pasar el mouse */
+}
+
+.dropdown {
+    position: relative; /* Esto es crucial para que el sub-menú se posicione correctamente */
+}
+
+/* El li queda libre para que el submenú pueda expandirse */
+.list-items {
+    position: relative;
+}
+
+/* El enlace controla el brillo y recorta solo dentro de él */
+.list-items a {
+    position: relative;
+    display: inline-block;
+    overflow: hidden; /* el brillo no se sale del botón */
+    z-index: 2; /* encima del fondo pero debajo del submenú */
+}
+
+/* Brillo */
+.list-items a::before { 
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%; 
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(159, 40, 196, 0.4) 50%,
+        transparent 100%
+    );
+    z-index: 1;
+}
+
+/* Animación */
+.list-items a:hover::before { 
+    animation: highlight 0.6s ease forwards;
+}
+
+@keyframes highlight {
+    from { left: -100%; }
+    to {left:100%; }
+}
+
+/* Estilos para el submenú */
+.submenu {
+    display: none; /* Oculta el submenú por defecto */
+    position: absolute; /* Lo posiciona de forma absoluta respecto al padre (.list-items) */
+    top: 100%; /* Lo coloca debajo del elemento principal del menú */
+    left: 0;
+    width: max-content; /* Se ajusta al ancho del contenido */
+    background-color: #30083b; /* El mismo color de fondo del menú principal */
+    border-radius: 0 0 10px 10px;
+    padding: 0;
+    list-style: none;
+    z-index: 999;
+}
+
+.list-items:hover > .submenu {
+    display: block; /* Muestra el submenú al pasar el cursor sobre el li padre */
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-align: left;
+    text-decoration: none;
+    font-size: 16px;
+    white-space: nowrap; /* Evita que el texto se envuelva */
+}
+
+.submenu li a:hover {
+    background-color: #530b80;
+}
+
+/* texto del menu */
+.list-items a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Boton de Inicio de Sesion */
+#login {
+    position: absolute;
+    right: 100px;
+    padding: 5px 10px;
+    cursor: pointer;
+    background-color: gold;
+    border-style: double;
+    font-weight: bold;
+    font-size: 15px;
+    
+}
+#login a{
+    text-decoration: none;
+    color: black;
+    
+}
+
+/* LOGO */
+.logo img {
+    width: 150px;
+    justify-content: center;
+    margin-left: 100px;
+}
+
+/* ========================
+   Contenido principal
+   ======================== */
+.container {
+    display: flex; /* Flexbox para main y aside */
+    flex-wrap: wrap; /* Permite que salten a otra línea */
+    gap: 40px; /* Espacio entre secciones */
+    padding: 20px 50px;
+    justify-content: space-between;
+    align-items: flex-start;
+    
+}
+
+main, aside {
+    flex: 1; /* Ocupan espacio proporcional */
+}
+
+/* Barra lateral */
+aside {
+    margin-top: 0;
+    padding: 50px 20px 50px 40px;
+}
+
+/* Títulos secundarios */
+h2 {
+    color: orange; /* Color naranja */
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Listas sin viñetas y sin padding */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Elementos de lista con separación */
+li {
+    display: flex; /* Contenido a los lados */
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 16px;
+}
+
+/* Precio en dorado */
+span {
+    color: gold;
+    font-weight: bold;
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    font-size: 50px;
+    padding-top: 210px; /* Espacio por header fijo */
+}
+
+/* Sección principal con borde derecho */
+main {
+    border-right: 2px solid #ccc;
+    padding: 50px 40px 100px 50px;
+}
+
+/* Imagen en aside */
+aside img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(157, 0, 255, 0.87);
+}
+
+/* ========================
+   Footer
+   ======================== */
+
+/* FOOTER O PIE DE PAGINA */
+.img-footer {
+    /* logo más visible */
+    width: 90px;
+    max-width: 120px;
+    /* margen inferior pequeño */
+    margin: 0 auto 5px auto;
+    display: block;
+    margin-left: 710px;
+}
+
+footer {
+    text-align: center;
+    justify-content: center;
+    background-color: rgb(17, 1, 22);
+    margin-bottom: 0;
+    padding: 5px 10px;
+    height: auto;
+}
+
+footer a {
+    font-size: 17px;
+    text-decoration: none;
+    color: white;
+}
+/* REDES SOCIALES */
+footer ul {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+    margin: 0;
+    margin-bottom: 10px;
+    margin-left: 20px ;
+}
+
+
+/* ========================
+    MEDIA QUERIES PARA RESPONSIVIDAD
+   ======================== */
+@media screen and (max-width: 1024px) {
+    /* Encabezado */
+     .menu {
+        flex-direction: column;
+        height: auto;
+        padding: 5px;
+        
+        
+    }
+    body{
+        margin-top: 180px;
+        
+    }
+   
+    
+    .logo img {
+        width: 60px; /* Logo más pequeño */
+        margin-left: 0;
+    }
+
+    .nav-items, #login {
+        display: flex;
+        flex-direction: column;
+        position: static;
+        transform: none;
+        align-items: center;
+        gap: 0; /* Sin espacio entre ítems */
+        margin-top: 5px;
+        font-size: 14px; /* Letra más pequeña */
+    }
+    
+    #login {
+        display: block;
+        position: static;
+        margin-top: 3px;
+        font-size: 11px;
+        padding: 1px 5px;
+    }
+    
+    /* CORRECCIÓN: Ajuste del margen para que el título sea visible */
+    .container {
+        margin-top: 70px;
+        flex-direction: column;
+        padding: 10px;
+        
+    }
+
+    main {
+        border-right: none;
+        border-bottom: 2px solid #ccc;
+        padding: 10px;
+    }
+    
+    aside {
+        padding: 10px;
+    }
+    /* footer */
+    .img-footer {
+    /* logo más visible */
+    width: 90px;
+    max-width: 120px;
+    /* margen inferior pequeño */
+    margin: 0 auto 5px auto;
+    display: block;
+    
+    }
+    .footer{
+        width: 100px;
+        
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ajustes para móviles pequeños */
+    .encabezado {
+        padding: 10px;
+    }
+
+    .logo-1 {
+        width: 100px;
+    }
+
+    .list a {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    #iniciar-sesion {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+    
+
+    h1 {
+        font-size: 24px;
+    }
+
+    li {
+        font-size: 14px;
+    }
+
+    /* CORRECCIÓN: Ajuste del margen para la pantalla más pequeña */
+    .container {
+        margin-top: 50px;
+    }
+}

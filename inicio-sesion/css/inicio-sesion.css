@@ -1,0 +1,219 @@
+body {
+    background-color: #1C0523;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.formulario input[type="text"],
+.formulario input[type="password"] {
+    padding: 10px;
+    margin: 8px 0;
+    width: 250px;
+    border: 2px solid #9141aa;
+    border-radius: 5px;
+}
+
+/* Estilo para "Olvidaste la contraseña" */
+.forgot-password {
+    color: white;
+    text-decoration: underline;
+    display: block;
+    /* Asegura que ocupe toda su línea */
+    text-align: center;
+    /* Centra el texto */
+    margin-top: 15px;
+    margin-bottom: 15px;
+    /* Espacio debajo del enlace */
+}
+
+/* contenedor para los botones */
+.botones-container {
+    display: flex;
+    flex-direction: column;
+    /* Apila los botones verticalmente */
+    gap: 15px;
+    /* Espacio entre los botones */
+}
+
+.login {
+    background-color: yellow;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 250px;
+    /* Asegura que el botón ocupe el mismo ancho que los campos de texto */
+}
+
+.registrarse {
+    width: 250px;
+    cursor: pointer;
+    box-shadow: 0 0 #910391, 0 0 5px #910391, 0 0 10px #ff00ff;
+    transition: all 0.3s ease;
+    background-color: transparent;
+    padding: 10px 20px;
+    color: white;
+    font-weight: bold;
+
+}
+.registrarse a{
+    text-decoration: none;
+    color: white;
+}
+
+.registrarse:hover {
+    background-color: #910391;
+    box-shadow: 0 0 20px #ff00ff, 0 0 10px #ff00ff, 0 0 10px #ff00ff;
+}
+
+
+
+.logo {
+    width: 270px;
+}
+
+/* ventana flotante */
+
+/* Oculta el checkbox */
+.modal-toggle {
+    display: none;
+}
+
+/* La capa oscura que cubre la pantalla */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Fondo semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Asegura que esté por encima de todo */
+
+    /* Por defecto está invisible */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 8px 20px rgba(157, 0, 255, 0.87);
+}
+
+/* El contenido principal del modal */
+.modal {
+    background: rgb(0, 0, 0);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(157, 0, 255, 0.87);
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+}
+
+.modal h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+/* Botón de cierre */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #555;
+    font-weight: bold;
+}
+
+/* Estilos para los elementos del formulario dentro del modal */
+.modal form input,
+.modal form button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid #ff00ff;
+    background-color: #1C0523;
+    color: white;
+}
+
+/* Lógica para mostrar el modal con CSS */
+/* Cuando el checkbox está marcado, muestra el overlay y el modal */
+.modal-toggle:checked~.modal-overlay {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-toggle:checked~.modal-overlay .modal {
+    transform: translateY(0);
+}
+
+/* Cambia el cursor del enlace para que se vea como un botón */
+.forgot-password {
+    cursor: pointer;
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+/* Media Query para pantallas con un ancho máximo de 600px (típico de móviles) */
+@media (max-width: 600px) {
+
+    /* Ajusta el tamaño del logo */
+    .logo {
+        width: 200px;
+    }
+
+    /* Hace que el contenedor ocupe la mayor parte de la pantalla en móviles */
+    .container {
+        padding: 20px;
+        width: 90%;
+    }
+
+    /* Ajusta el ancho de los campos de entrada para que ocupen todo el espacio disponible */
+    .formulario input[type="text"],
+    .formulario input[type="password"] {
+        width: 100%;
+        /* Ocupa el 100% del ancho del contenedor */
+        box-sizing: border-box;
+        /* Asegura que el padding no añada más ancho */
+    }
+
+    /* Centra y ajusta el botón */
+    .formulario button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    /* Muestra los enlaces y el botón de forma más compacta */
+    .extras {
+        display: flex;
+        flex-direction: column;
+        /* Coloca los elementos uno debajo del otro */
+        align-items: center;
+        width: 100%;
+    }
+}

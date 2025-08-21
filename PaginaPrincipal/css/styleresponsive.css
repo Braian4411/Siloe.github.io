@@ -1,0 +1,857 @@
+@import url('https://fonts.googleapis.com/css2?family=Tourney:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1C0523;
+    margin: 0;
+    padding: 0;
+    scroll-padding-top: 160px;
+    /* Ajuste exacto para la altura del menú */
+}
+
+/* Barra de navegación */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 20px;
+    height: 160px;
+    background-color: #30083b;
+    z-index: 1000;
+}
+
+/* Items menu */
+.nav-items {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ANIMACIÓN Y POSICIONAMIENTO DEL MENU Y SUBMENÚ */
+/* menu desplegable  */
+/* Estilos del menú desplegable */
+
+/* Esta regla oculta el submenú por defecto */
+.sub-menu {
+    display: none;
+    position: absolute;
+    /* Para que aparezca sobre el resto del contenido */
+    top: 100%;
+    /* Lo posiciona justo debajo del elemento principal */
+    left: 0;
+    padding: 0;
+    background-color: #30083b;
+    /* Color de fondo */
+    list-style: none;
+    /* Elimina los puntos de la lista */
+    width: 200px;
+    /* Ancho del menú desplegable */
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Sombra para que se vea mejor */
+    z-index: 1000;
+}
+
+/* Esta es la regla crucial: muestra el submenú al pasar el mouse sobre el <li> principal */
+.list-items:hover .sub-menu {
+    display: block;
+}
+
+/* Estilos para los enlaces dentro del submenú */
+.sub-menu li a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: white;
+}
+
+.sub-menu li a:hover {
+    background-color: #530b80;
+    /* Color de fondo al pasar el mouse */
+}
+
+.dropdown {
+    position: relative;
+    /* Esto es crucial para que el sub-menú se posicione correctamente */
+}
+
+/* El li queda libre para que el submenú pueda expandirse */
+.list-items {
+    position: relative;
+}
+
+/* El enlace controla el brillo y recorta solo dentro de él */
+.list-items a {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    /* el brillo no se sale del botón */
+    z-index: 2;
+    /* encima del fondo pero debajo del submenú */
+}
+
+/* Brillo */
+.list-items a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(159, 40, 196, 0.4) 50%,
+            transparent 100%);
+    z-index: 1;
+}
+
+/* Animación */
+.list-items a:hover::before {
+    animation: highlight 0.6s ease forwards;
+}
+
+@keyframes highlight {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+/* Estilos para el submenú */
+.submenu {
+    display: none;
+    /* Oculta el submenú por defecto */
+    position: absolute;
+    /* Lo posiciona de forma absoluta respecto al padre (.list-items) */
+    top: 100%;
+    /* Lo coloca debajo del elemento principal del menú */
+    left: 0;
+    width: max-content;
+    /* Se ajusta al ancho del contenido */
+    background-color: #30083b;
+    /* El mismo color de fondo del menú principal */
+    border-radius: 0 0 10px 10px;
+    padding: 0;
+    list-style: none;
+    z-index: 999;
+}
+
+.list-items:hover>.submenu {
+    display: block;
+    /* Muestra el submenú al pasar el cursor sobre el li padre */
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-align: left;
+    text-decoration: none;
+    font-size: 16px;
+    white-space: nowrap;
+    /* Evita que el texto se envuelva */
+}
+
+.submenu li a:hover {
+    background-color: #530b80;
+}
+
+/* texto del menu */
+.list-items a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Boton de Inicio de Sesion */
+#login {
+    position: absolute;
+    right: 100px;
+    padding: 5px 10px;
+    cursor: pointer;
+    background-color: gold;
+    border-style: double;
+    font-weight: bold;
+    font-size: 15px;
+
+}
+
+#login a {
+    text-decoration: none;
+    color: black;
+
+}
+
+/* LOGO */
+.logo img {
+    width: 150px;
+    justify-content: center;
+    margin-left: 100px;
+}
+
+/* BANNER */
+.banner {
+    display: flex;
+    gap: 200px;
+    margin-top: 160px;
+    background-color: rgb(17, 1, 22);
+    max-height: 700px;
+    padding-bottom: 70px;
+}
+
+/* CARRUSEL BANNER */
+.carrusel {
+    position: relative;
+    margin-top: 100px;
+    margin-bottom: 100px;
+    margin-left: 170px;
+    width: 300px;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 100px;
+    transition: box-shadow 0.3s ease, border-radius 1s ease, transform 0.8s ease-in-out;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(157, 0, 255, 0.87);
+}
+
+.carrusel:hover {
+    transform: scale(1.1);
+}
+
+/* Esto es como la linea dispensadora */
+.carrusel-track {
+    display: flex;
+    width: calc(300px * 3);
+    animation: slide 12s infinite;
+}
+
+.carrusel img {
+    width: 300px;
+    height: 500px;
+    object-fit: cover;
+}
+
+/* Animación automática */
+@keyframes slide {
+
+    0%,
+    20% {
+        transform: translateX(0);
+    }
+
+    33%,
+    53% {
+        transform: translateX(-300px);
+    }
+
+    66%,
+    86% {
+        transform: translateX(-600px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.all-text-banner {
+    margin-top: 130px;
+    margin-bottom: 130px;
+}
+
+/* Texto banner */
+.banner-text {
+    margin-top: 20px;
+    text-align: center;
+    color: #831afc;
+}
+
+.banner-text h2 {
+    margin-left: 40px;
+    text-align: left;
+    font-size: 20px;
+    color: white;
+    text-shadow:
+        0 0 5px #b44fff,
+        0 0 10px #b44fff,
+        /* brillo extra */
+        0 0 40px #8a2be2;
+}
+
+.banner-text h1 {
+    margin-bottom: 5px;
+    margin-top: 10px;
+    text-align: left;
+    margin-left: 60px;
+    font-size: 80px;
+    font-style: normal;
+    /* color principal */
+    color: #000000;
+    text-shadow:
+        0 0 5px #b44fff,
+        0 0 10px #b44fff,
+        0 0 20px #efefef,
+        /* brillo extra */
+        0 0 40px #8a2be2;
+}
+
+/* Fuente de letra */
+.tourney {
+    font-family: "Tourney", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
+/* HORARIO */
+.horario {
+    color: white;
+    margin-top: 0;
+    margin-left: 60px;
+    text-align: left;
+    font-size: 60px;
+    font-weight: bold;
+}
+
+.hora {
+    font-style: italic;
+}
+
+.pm,
+.am {
+    color: #c79fff;
+    text-shadow: 0 0 10px rgba(199, 159, 255, 0.8);
+    font-size: 30px;
+    vertical-align: end;
+    font-weight: normal;
+}
+
+.separador {
+    margin: 0 20px;
+}
+
+.info {
+    color: white;
+    text-align: left;
+    margin-top: 20px;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* boton del banner */
+#banner-bttn {
+    display: inline-block;
+    /* para que respete padding */
+    background-color: #a200ff;
+    /* morado */
+    color: white;
+    /* texto blanco */
+    border: 2px solid #6d00b8;
+    /* borde */
+    border-radius: 12px;
+    /* esquinas redondeadas */
+    padding: 10px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    /* quita el subrayado */
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 40px;
+}
+
+#banner-bttn:hover {
+    background-color: #6d00b8;
+    /* más oscuro al pasar el mouse */
+}
+
+/* PROXIMO EVENTO */
+#proximo-evento {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 25px;
+}
+
+.tilt-neon {
+    font-family: "Tilt Neon", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "XROT" 0,
+        "YROT" 0;
+}
+
+.proximo-evento {
+    margin-top: 70px;
+    text-align: center;
+    padding-bottom: 40px;
+    padding-top: 70px;
+
+}
+
+.proximo-evento h1 {
+    color: white;
+    font-size: 50px;
+    margin-top: 0;
+}
+
+/* VIDEOS */
+.Videos {
+    /* centrar */
+    display: flex;
+    justify-content: center;
+    /* espaciado */
+    gap: 20px;
+    /* margenes */
+    margin-top: 20px;
+    /* espacio antes del título */
+    margin-bottom: 160px;
+}
+
+#video1,
+#video2,
+#video3 {
+    width: 300px;
+    height: 500px;
+    /* radio de los videos */
+    border-radius: 25px;
+}
+
+/* UBICACION */
+/* UBICACION */
+#ubicacion {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 25px;
+}
+
+.fondo-mapa {
+    /* Esta clase puede usarse para el contenedor,
+       pero la sombra se aplica directamente al iframe */
+    background-color: #1C0523;
+    padding-bottom: 60px;
+    padding-top: 70px;
+}
+
+.mapa {
+    /* centrado */
+    display: flex;
+    justify-content: center;
+
+}
+
+.mapa h1 {
+    color: white;
+    font-size: 50px;
+    padding-top: 30px;
+}
+
+iframe {
+    margin-left: 460px;
+    padding: 0px;
+    border-radius: 80px;
+    margin-bottom: 60px;
+    margin-top: 20px;
+    /* Valores ajustados para una sombra más cercana y menos difusa */
+    box-shadow: 0 5px 20px 5px rgba(157, 0, 255, 0.87);
+
+}
+
+/* QUIENES SOMOS */
+
+#quienes {
+
+    background-color: rgb(17, 1, 22);
+    padding-bottom: 40px;
+    padding-top: 70px;
+}
+
+.quienes-somos {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-left: 150px;
+}
+
+/* img */
+#q-img {
+    width: 500px;
+    height: 500px;
+    margin-left: 80px;
+    margin-bottom: 100px;
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(157, 0, 255, 0.87);
+}
+
+.Q-titulo {
+    display: flex;
+    justify-content: center;
+    margin-top: 0px;
+}
+
+.Q-titulo h1 {
+    color: white;
+    font-size: 50px;
+}
+
+.Q-text p {
+    color: white;
+    margin-right: 290px;
+    text-align: justify;
+    max-width: 500px;
+    font-size: 16.641px;
+    padding: 1em;
+    border-style: double;
+}
+
+/* FOOTER O PIE DE PAGINA */
+.img-footer {
+    /* logo más visible */
+    width: 90px;
+    max-width: 120px;
+    /* margen inferior pequeño */
+    margin: 0 auto 5px auto;
+    display: block;
+    margin-left: 710px;
+}
+
+footer {
+    text-align: center;
+    justify-content: center;
+    background-color: rgb(17, 1, 22);
+    margin-bottom: 0;
+    padding: 5px 10px;
+    height: auto;
+}
+
+footer a {
+    font-size: 17px;
+    text-decoration: none;
+    color: white;
+}
+
+/* REDES SOCIALES */
+footer ul {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+    margin: 0;
+    margin-bottom: 10px;
+    margin-left: 20px;
+}
+
+
+/* ====================================================================== */
+/* MEDIDAS PARA LOS MOVILES*/
+/* ====================================================================== */
+@media screen and (max-width: 1024px) {
+    body {
+        scroll-padding-top: 100px;
+        /* Ajuste para el menú móvil */
+    }
+
+    #quienes {
+        padding-top: 100px;
+        /* Ajuste para el menú fijo en móvil */
+    }
+
+    .menu {
+        flex-direction: column;
+        height: auto;
+        padding: 5px;
+
+    }
+
+    .logo img {
+        width: 60px;
+        /* Logo más pequeño */
+        margin-left: 0;
+    }
+
+    .nav-items,
+    #login {
+        display: flex;
+        flex-direction: column;
+        position: static;
+        transform: none;
+        align-items: center;
+        gap: 0;
+        /* Sin espacio entre ítems */
+        margin-top: 5px;
+        font-size: 14px;
+        /* Letra más pequeña */
+    }
+
+    #login {
+        display: block;
+        position: static;
+        margin-top: 3px;
+        font-size: 11px;
+        padding: 1px 5px;
+    }
+
+    /* Banner */
+    .banner {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 200px;
+        padding: 0;
+    }
+
+    .carrusel {
+        margin-left: 0;
+        margin-top: 80px;
+        width: 150px;
+        /* Carrusel mucho más pequeño */
+        height: 250px;
+        margin-bottom: 50px;
+    }
+
+    .carrusel-track {
+        width: calc(150px * 3);
+    }
+
+    .carrusel img {
+        width: 150px;
+        height: 250px;
+    }
+
+    @keyframes slide {
+
+        0%,
+        20% {
+            transform: translateX(0);
+        }
+
+        33%,
+        53% {
+            transform: translateX(-150px);
+        }
+
+        66%,
+        86% {
+            transform: translateX(-300px);
+        }
+
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+    .all-text-banner {
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .banner-text h2,
+    .banner-text h1,
+    .horario,
+    .info {
+        text-align: center;
+        margin-left: 0;
+    }
+
+    .banner-text h1 {
+        font-size: 30px;
+    }
+
+    .horario {
+        font-size: 30px;
+    }
+
+    .pm,
+    .am {
+        font-size: 15px;
+    }
+
+    .info {
+        font-size: 14px;
+    }
+
+    /* Videos */
+    .Videos {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    #video1,
+    #video2,
+    #video3 {
+        width: 95%;
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    /* Ubicación */
+    .mapa h1 {
+        font-size: 25px;
+        margin-left: 20px;
+    }
+
+    iframe {
+        margin: 5px auto 10px auto;
+        width: 80%;
+        max-width: 400px;
+        /* 🚨 Mantener la sombra en modo responsive también */
+        box-shadow: 0 5px 20px 5px rgba(157, 0, 255, 0.87);
+        margin-left: 50px;
+
+    }
+
+    /* Quiénes Somos */
+
+    .quienes-somos {
+        flex-direction: column;
+        align-items: center;
+        margin-left: 0;
+
+    }
+
+    #q-img {
+        margin: 0;
+        width: 95%;
+        height: auto;
+    }
+
+    .Q-text p {
+        margin-right: 0;
+        max-width: 100%;
+        padding: 0.5em;
+        font-size: 12px;
+        margin-top: 40px;
+        margin-left: 20px;
+    }
+
+    .img-footer {
+        /* logo más visible */
+        width: 90px;
+        max-width: 120px;
+        /* margen inferior pequeño */
+        margin: 0 auto 5px auto;
+        display: block;
+
+    }
+
+    .footer {
+        width: 100px;
+
+    }
+
+
+}
+
+
+
+/* Punto de quiebre tablets */
+@media screen and (max-width:768px) {
+    #login {
+        font-size: 16px;
+    }
+
+    .carrusel {
+        margin-bottom: 0;
+    }
+
+    /* carrusel de imagenes */
+    .carrusel-track img {
+        height: 200px;
+    }
+
+    /* mapa */
+
+    iframe {
+        margin: 5px auto 10px auto;
+        /* Centra el iframe con "auto" */
+        box-shadow: 0 5px 20px 5px rgba(157, 0, 255, 0.87);
+        width: 300px;
+        height: 300px;
+        margin-left: 200px;
+
+    }
+
+    .Q-text p {
+        font-size: 20px;
+    }
+}
+
+/* punto de quiebre para celulares pero de lado (480) */
+@media screen and (max-width: 480px) {
+    .carrusel {
+        margin-bottom: 0;
+    }
+
+    .mapa h1 {
+        font-size: 25px;
+        margin-left: 20px;
+    }
+
+    iframe {
+        margin: 5px auto 10px auto;
+        width: 80%;
+        max-width: 400px;
+        /* 🚨 Mantener la sombra en modo responsive también */
+        box-shadow: 0 5px 20px 5px rgba(157, 0, 255, 0.87);
+        margin-left: 60px;
+
+    }
+}
+
+/* PUNTO DE QUIEBRE CELULARES  */
+@media screen and (max-width: 320px) {
+    .carrusel {
+        margin-bottom: 0;
+
+    }
+
+    .Q-titulo {
+        justify-content: center;
+        text-align: center;
+        margin-left: 10px;
+    }
+
+    .Q-text {
+        margin-right: 15px;
+        margin-top: 20px;
+    }
+
+    .mapa h1 {
+        font-size: 25px;
+        margin-left: 20px;
+    }
+
+    iframe {
+        margin: 5px auto 10px auto;
+        /* Centra el iframe con "auto" */
+        box-shadow: 0 5px 20px 5px rgba(157, 0, 255, 0.87);
+        width: 300px;
+        height: 300px;
+        margin-left: 10px;
+
+    }
+
+}
